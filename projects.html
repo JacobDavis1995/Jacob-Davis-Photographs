@@ -18,6 +18,9 @@
     .lightbox img { max-width: 94vw; max-height: 92vh; }
     .lb-btn { position: absolute; top: 50%; background: none; border: 0; font-size: 2.5rem; padding: 1rem; cursor: pointer; }
     .lb-prev { left: .5rem; } .lb-next { right: .5rem; }
+      /* Fixed card width so a single project doesn't stretch across the page */
+    .project-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(260px, 340px)) !important; gap: 1.5rem; justify-content: start; }
+    .project-grid .collection-card { grid-column: auto !important; grid-row: auto !important; width: auto !important; margin: 0 !important; }
   </style>
   <style>
     /* Projects: change the look of every post here, not in each file */
@@ -53,7 +56,18 @@
     <br/>
     <section class="collections">
       <div class="section-heading"><h2>Projects</h2></div>
-      <p>This page is coming soon. New projects will appear here once they're ready.</p>
+      <div class="collection-grid project-grid">
+        <article class="collection-card">
+          <a class="collection-image-link" href="projects-stonemasonry-1.html">
+            <figure class="collection-image">
+              <img src="projects/stonemasonry-project-1/frame%203.jpg" alt="Stonemasonry Project 1" loading="eager">
+            </figure>
+          </a>
+          <div class="collection-details">
+            <div><h3><a href="projects-stonemasonry-1.html">Stonemasonry Project 1</a></h3></div>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 

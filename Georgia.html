@@ -70,6 +70,14 @@
       transform: rotate(270deg);
     }
   </style>
+  <style>
+    /* Tighten the top of the collection pages to match the other pages */
+    main.album-main { padding-top: 1.5rem; }
+    .album-header { padding-block: 0 1.5rem; }
+    .album-heading { margin-bottom: 0; }
+    .back-link { margin-bottom: 1rem; }
+    .photo-grid { margin-top: 0; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -88,7 +96,7 @@
     </nav>
   </header>
 
-  <main>
+  <main class="album-main">
     <article class="album">
       <header class="album-header">
         <a class="back-link" href="collections.html">&larr; All collections</a>
@@ -119,8 +127,7 @@
       </div>
 
       <nav class="album-navigation" aria-label="Collection navigation">
-        <a href="index.html">
-          <span class="nav-label">Index</span>
+        <a href="collections.html">
           <span>All collections</span>
         </a>
       </nav>

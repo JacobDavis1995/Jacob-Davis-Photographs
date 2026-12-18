@@ -19,6 +19,15 @@
     .lb-btn { position: absolute; top: 50%; background: none; border: 0; font-size: 2.5rem; padding: 1rem; cursor: pointer; }
     .lb-prev { left: .5rem; } .lb-next { right: .5rem; }
   </style>
+  <style>
+    /* Tighten the top of the wedding gallery pages */
+    main.album-main { padding-top: 1.5rem; }
+    .album-header { padding-block: 0 1rem; }
+    .album-heading { margin-bottom: 0; }
+    .back-link { margin-bottom: 1rem; }
+    .album { padding-top: 0; }
+    .gallery { padding-top: .5rem; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -30,13 +39,14 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
       <a class="active" href="weddings.html">Weddings</a>
       <a href="collections.html">Collections</a>
       <a href="index.html#about">About</a>
     </nav>
   </header>
 
-  <main>
+  <main class="album-main">
     <article class="album">
       <header class="album-header">
         <a class="back-link" href="weddings.html">&larr; All weddings</a>

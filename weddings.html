@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weddings - Jacob Davis</title>
+  <meta name="description" content="Photographs by Jacob Davis. Digital and film photography.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .gallery { columns: 3 320px; column-gap: 1rem; padding: 1rem; }
+    .gallery a { display: block; margin: 0 0 1rem; break-inside: avoid; cursor: zoom-in; }
+    .gallery img { width: 100%; height: auto; display: block; transition: opacity .25s; }
+    .gallery a:hover img { opacity: .85; }
+    .access-note { text-align: center; padding: 3rem 1rem; }
+    .lightbox { position: fixed; inset: 0; background: rgba(255,255,255,.97); display: none;
+      align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 92vh; }
+    .lb-btn { position: absolute; top: 50%; background: none; border: 0; font-size: 2.5rem; padding: 1rem; cursor: pointer; }
+    .lb-prev { left: .5rem; } .lb-next { right: .5rem; }
+    .collection-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; gap: 1.5rem; }
+    /* Number badge on the wedding cards: white box, dark number (collections.html keeps yellow) */
+    .collection-number { color: #111 !important; background: rgba(255, 255, 255, 0.75) !important; }
+    .collection-card { grid-column: auto !important; grid-row: auto !important; width: auto !important; margin: 0 !important; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html" aria-label="Jacob Davis - Home">
+      <span>Jacob Davis</span>
+      <span class="site-title-divider" aria-hidden="true"></span>
+      <span class="site-title-section">Photographs</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="weddings.html">Weddings</a>
+      <a href="collections.html">Collections</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <br/>
+    <section class="collections">
+      <div class="section-heading"><h2>Weddings</h2><p>Selected shoots</p></div>
+      <div class="collection-grid">
+        <article class="collection-card">
+          <a class="collection-image-link" href="wedding-corte-real.html">
+            <figure class="collection-image">
+              <img data-folder="Weddings/Corte-Real-Wedding" alt="Corte-Real - Wedding" loading="eager">
+              <span class="collection-number">01</span>
+            </figure>
+          </a>
+          <div class="collection-details">
+            <div><h3><a href="wedding-corte-real.html">Corte-Real - Wedding</a></h3><p class="collection-date">Wedding</p></div>
+          </div>
+        </article>
+        <article class="collection-card">
+          <a class="collection-image-link" href="engagement-corte-real.html">
+            <figure class="collection-image">
+              <img data-folder="Weddings/Corte-Real-Engagement" alt="Corte-Real - Engagement" loading="eager">
+              <span class="collection-number">02</span>
+            </figure>
+          </a>
+          <div class="collection-details">
+            <div><h3><a href="engagement-corte-real.html">Corte-Real - Engagement</a></h3><p class="collection-date">Engagement</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Jacob Davis</p>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const GITHUB_USERNAME = "JacobDavis1995";
+    const GITHUB_REPO = "Jacob-Davis-Photographs";
+    const BRANCH = "main";
+    const EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"];
+
+    // Cover = first photo in each folder. For testing on your PC, set the filename here:
+    const LOCAL_COVERS = {
+      "Weddings/Corte-Real-Wedding": "CorteReal-146 (1).jpg",
+      "Weddings/Corte-Real-Engagement": "IMG_6816 (1).jpg"
+    };
+    document.querySelectorAll("img[data-folder]").forEach(async img => {
+      const folder = img.dataset.folder;
+      try {
+        const r = await fetch(`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${folder}`);
+        if (!r.ok) throw new Error(r.status);
+        const f = (await r.json()).find(f => EXTS.some(e => f.name.toLowerCase().endsWith(e)));
+        if (!f) throw new Error("empty");
+        img.src = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${GITHUB_REPO}/${BRANCH}/${folder}/${encodeURIComponent(f.name)}`;
+      } catch (e) {
+        if (LOCAL_COVERS[folder]) img.src = folder + "/" + LOCAL_COVERS[folder];
+      }
+    });
+  </script>
+</body>
+</html>

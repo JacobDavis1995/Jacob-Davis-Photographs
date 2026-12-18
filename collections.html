@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Collections - Jacob Davis</title>
+  <meta
+    name="description"
+    content="Photographs by Jacob Davis. Digital and film photography."
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .collection-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; gap: 1.5rem; }
+    .collection-card { grid-column: auto !important; grid-row: auto !important; width: auto !important; margin: 0 !important; }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html" aria-label="Jacob Davis - Home">
+      <span>Jacob Davis</span>
+      <span class="site-title-divider" aria-hidden="true"></span>
+      <span class="site-title-section">Photographs</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="weddings.html">Weddings</a>
+      <a class="active" href="collections.html">Collections</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <br/>
+    <section class="collections" aria-labelledby="collections-heading">
+      <div class="section-heading">
+        <h2 id="collections-heading">Collections</h2>
+        <p>2023-2026</p>
+      </div>
+
+      <div class="collection-grid">
+        <!-- Collection 01: Georgia -->
+        <article class="collection-card">
+          <a class="collection-image-link" href="Georgia.html">
+            <figure class="collection-image">
+              <img
+                src="Georgia/3N6A1025.jpg"
+                alt="Georgia"
+                loading="eager"
+              >
+              <span class="collection-number">01</span>
+            </figure>
+          </a>
+
+          <div class="collection-details">
+            <div>
+              <h3>
+                <a href="Georgia.html">Georgia</a>
+              </h3>
+              <p class="collection-date">September 2026</p>
+            </div>
+
+            <p class="collection-camera">
+              Canon EOS 5D<br>
+              50mm Prime
+            </p>
+          </div>
+        </article>
+
+        <!-- Collection 02: Galicia & Portugal -->
+        <article class="collection-card">
+          <a class="collection-image-link" href="Galicia-Portugal.html">
+            <figure class="collection-image">
+              <img
+                src="Galicia/000332010021.jpg"
+                alt="Roadtrip - Portugal and Galicia"
+                loading="eager"
+              >
+              <span class="collection-number">02</span>
+            </figure>
+          </a>
+
+          <div class="collection-details">
+            <div>
+              <h3>
+                <a href="Galicia-Portugal.html">Roadtrip - Portugal and Galicia</a>
+              </h3>
+              <p class="collection-date">July 2026</p>
+            </div>
+
+            <p class="collection-camera">
+              Canon AF-10<br>
+              Fixed
+            </p>
+          </div>
+        </article>
+
+        <!-- Collection 03: Algeria -->
+        <article class="collection-card">
+          <a class="collection-image-link" href="Algeria.html">
+            <figure class="collection-image">
+              <img
+                src="Algeria/IMG_6071.jpg"
+                alt="Roadtrip - Algeria"
+                loading="lazy"
+              >
+              <span class="collection-number">03</span>
+            </figure>
+          </a>
+
+          <div class="collection-details">
+            <div>
+              <h3>
+                <a href="Algeria.html">Roadtrip - Algeria</a>
+              </h3>
+              <p class="collection-date">June 2024</p>
+            </div>
+
+            <p class="collection-camera">
+              Canon EOS 650D<br>
+              50mm Prime
+            </p>
+          </div>
+        </article>
+
+        <!-- Collection 04: London -->
+        <article class="collection-card">
+          <a class="collection-image-link" href="London-Film-Photography.html">
+            <figure class="collection-image">
+              <img
+                src="London/000340650010.jpg"
+                alt="London Film Photos"
+                loading="lazy"
+              >
+              <span class="collection-number">04</span>
+            </figure>
+          </a>
+
+          <div class="collection-details">
+            <div>
+              <h3>
+                <a href="London-Film-Photography.html">London Film Photos</a>
+              </h3>
+              <p class="collection-date">August 2023</p>
+            </div>
+
+            <p class="collection-camera">
+              Minolta SRT100X<br>
+              50mm Prime
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+      <section class="collections">
+      <div class="section-heading"><h2>Access</h2><p>By request</p></div>
+      <p>The full galleries are private. To request access, fill in the short form and I'll get back to you.</p>
+      <p><a class="text-link" href="https://forms.gle/rCvpFfe22qmDjD2R6" target="_blank" rel="noopener">Request access <span aria-hidden="true">&nearr;</span></a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Jacob Davis</p>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

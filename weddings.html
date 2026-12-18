@@ -31,9 +31,11 @@
       <span class="site-title-divider" aria-hidden="true"></span>
       <span class="site-title-section">Photographs</span>
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a class="active" href="weddings.html">Weddings</a>
+      <a href="projects.html">Projects</a>
       <a href="collections.html">Collections</a>
       <a href="index.html#about">About</a>
     </nav>
@@ -78,28 +80,17 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const GITHUB_USERNAME = "JacobDavis1995";
-    const GITHUB_REPO = "Jacob-Davis-Photographs";
-    const BRANCH = "main";
-    const EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"];
-
-    // Cover = first photo in each folder. For testing on your PC, set the filename here:
-    const LOCAL_COVERS = {
-      "Weddings/Corte-Real-Wedding": "",
-      "Weddings/Corte-Real-Engagement": ""
-    };
-    document.querySelectorAll("img[data-folder]").forEach(async img => {
-      const folder = img.dataset.folder;
-      try {
-        const r = await fetch(`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${folder}`);
-        if (!r.ok) throw new Error(r.status);
-        const f = (await r.json()).find(f => EXTS.some(e => f.name.toLowerCase().endsWith(e)));
-        if (!f) throw new Error("empty");
-        img.src = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${GITHUB_REPO}/${BRANCH}/${folder}/${encodeURIComponent(f.name)}`;
-      } catch (e) {
-        if (LOCAL_COVERS[folder]) img.src = folder + "/" + LOCAL_COVERS[folder];
-      }
-    });
+    // Covers come from the public covers/ folder (set on the <img src> above).
+</script>
+  <script>
+    (function () {
+      var btn = document.querySelector(".nav-toggle"), nav = document.getElementById("site-nav");
+      if (!btn || !nav) return;
+      btn.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })();
   </script>
 </body>
 </html>

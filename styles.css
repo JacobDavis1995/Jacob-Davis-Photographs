@@ -2,7 +2,7 @@
    Fonts and basic theme
 ---------------------------------- */
 
-@import url("[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap)");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
 
 :root {
   --paper: #faf9f4;
@@ -33,7 +33,7 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='[w3.org](http://www.w3.org/2000/svg)'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.025'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.025'/%3E%3C/svg%3E");
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.5;
@@ -584,5 +584,74 @@ main,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ---------------------------------
+   Mobile navigation
+   Collapses the nav into a menu button on narrow screens.
+---------------------------------- */
+
+.nav-toggle {
+  display: none;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: inherit;
+  background: none;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    row-gap: 0;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 40;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 var(--gutter) 1rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .site-nav a::after {
+    display: none;
+  }
+
+  .site-nav a.active {
+    color: var(--kodak-red);
   }
 }

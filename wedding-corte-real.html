@@ -27,7 +27,8 @@
       <span class="site-title-divider" aria-hidden="true"></span>
       <span class="site-title-section">Photographs</span>
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a class="active" href="weddings.html">Weddings</a>
       <a href="collections.html">Collections</a>
@@ -131,6 +132,16 @@
       if (e.key === "ArrowLeft") show(cur - 1);
     });
     loadGallery();
+  </script>
+  <script>
+    (function () {
+      var btn = document.querySelector(".nav-toggle"), nav = document.getElementById("site-nav");
+      if (!btn || !nav) return;
+      btn.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })();
   </script>
 </body>
 </html>

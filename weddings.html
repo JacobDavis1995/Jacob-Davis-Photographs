@@ -47,7 +47,7 @@
         <article class="collection-card">
           <a class="collection-image-link" href="wedding-corte-real.html">
             <figure class="collection-image">
-              <img data-folder="Weddings/Corte-Real-Wedding" alt="Corte-Real - Wedding" loading="eager">
+              <img data-folder="Weddings/Corte-Real-Wedding" src="covers/CorteReal-Wedding.jpg" alt="Corte-Real - Wedding" loading="eager">
               <span class="collection-number">01</span>
             </figure>
           </a>
@@ -58,7 +58,7 @@
         <article class="collection-card">
           <a class="collection-image-link" href="engagement-corte-real.html">
             <figure class="collection-image">
-              <img data-folder="Weddings/Corte-Real-Engagement" alt="Corte-Real - Engagement" loading="eager">
+              <img data-folder="Weddings/Corte-Real-Engagement" src="covers/Corte-Real Engagement.jpg" alt="Corte-Real - Engagement" loading="eager">
               <span class="collection-number">02</span>
             </figure>
           </a>
@@ -85,8 +85,8 @@
 
     // Cover = first photo in each folder. For testing on your PC, set the filename here:
     const LOCAL_COVERS = {
-      "Weddings/Corte-Real-Wedding": "CorteReal-146 (1).jpg",
-      "Weddings/Corte-Real-Engagement": "IMG_6816 (1).jpg"
+      "Weddings/Corte-Real-Wedding": "",
+      "Weddings/Corte-Real-Engagement": ""
     };
     document.querySelectorAll("img[data-folder]").forEach(async img => {
       const folder = img.dataset.folder;

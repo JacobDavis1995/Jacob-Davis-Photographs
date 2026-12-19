@@ -28,6 +28,13 @@
     .post p { max-width: 68ch; font-size: 1.05rem; line-height: 1.75; margin: 0 0 1.5rem; }
     .post h2 { margin: 3rem 0 1rem; }
     .post figure { max-width: 68ch; margin: 2.5rem 0; }
+    /* images fill the full width on mobile, with no page padding around them */
+    @media (max-width: 760px) {
+      .post { padding-inline: 0; }
+      .post p, .post h2, .post-header, .post figcaption { padding-inline: 1.25rem; }
+      .post figure { max-width: none; margin-inline: 0; }
+      .post img { width: 100%; }
+    }
     /* images run the full width of the page area */
     .post figcaption { max-width: 68ch; }
     .post img { width: 100%; height: auto; display: block; }

@@ -21,12 +21,15 @@
   </style>
   <style>
     /* Projects: change the look of every post here, not in each file */
-    .post { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .post { max-width: min(100%, var(--page-width, 1440px)); margin: 0 auto; padding: 2rem var(--gutter, 1.25rem) 4rem; }
+
     .post-header { margin-bottom: 2.5rem; }
     .post-meta { opacity: .6; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
     .post p { max-width: 68ch; font-size: 1.05rem; line-height: 1.75; margin: 0 0 1.5rem; }
     .post h2 { margin: 3rem 0 1rem; }
-    .post figure { margin: 2.5rem 0; }
+    .post figure { max-width: 68ch; margin: 2.5rem 0; }
+    /* images run the full width of the page area */
+    .post figcaption { max-width: 68ch; }
     .post img { width: 100%; height: auto; display: block; }
     .post figcaption { font-size: .85rem; opacity: .6; margin-top: .6rem; }
     .post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
